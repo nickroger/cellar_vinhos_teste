@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-# cellar_vinhos_teste
-Teste para vaga FullStack
-=======
 # 🧪 Teste Técnico – Desenvolvedor(a) Sênior PHP/Laravel
 
 ## 📝 Descrição
@@ -198,4 +194,3 @@ Acesse o projeto
 
 Acessar documentação API
 [http://localhost:8989/api/documentation](http://localhost:8989/api/documentation)
->>>>>>> e9ce9ca (start)
