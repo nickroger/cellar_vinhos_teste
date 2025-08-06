@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
-use App\Repositories\Contracts\OrderRepositoryInterface;
-use App\Repositories\OrderEloquentORM;
+use App\Repositories\Contracts\TicketRepositoryInterface;
+use App\Repositories\TicketEloquentORM;
+use App\Repositories\Contracts\CategoryRepositoryInterface;
+use App\Repositories\CategoryEloquentORM;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -15,8 +17,13 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->register(\L5Swagger\L5SwaggerServiceProvider::class);
         $this->app->bind(
-            OrderRepositoryInterface::class,
-            OrderEloquentORM::class
+            CategoryRepositoryInterface::class,
+            CategoryEloquentORM::class
+        );
+
+        $this->app->bind(
+            TicketRepositoryInterface::class,
+            TicketEloquentORM::class
         );
     }
 

@@ -8,7 +8,7 @@ use Illuminate\Routing\Controller as BaseController;
 
 /**
  * @OA\Info(
- *    title="Onfly - Teste - Documentação API",
+ *    title="Cellar Vinhos - Teste - Documentação API",
  *    version="1.0.0",
  *     @OA\Contact(
  *         name= "Nick Roger",

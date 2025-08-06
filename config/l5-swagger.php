@@ -5,7 +5,7 @@ return [
     'documentations' => [
         'default' => [
             'api' => [
-                'title' => 'Onfly - Teste - API',
+                'title' => 'Cellar Vinhos - Teste - API',
             ],
 
             'routes' => [

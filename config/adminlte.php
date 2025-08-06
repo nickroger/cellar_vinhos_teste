@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'title' => 'Onfly Admin',
+    'title' => 'Cellar Vinhos Admin',
     'title_prefix' => '',
     'title_postfix' => '',
 
@@ -64,7 +64,7 @@ return [
     */
 
     'logo' => '<b>Admin</b>',
-    'logo_img' => 'vendor/adminlte/dist/img/onfly.webp',
+    'logo_img' => 'vendor/adminlte/dist/img/cellar-vinhos-og.png',
     'logo_img_class' => 'brand-image',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
@@ -86,7 +86,7 @@ return [
     'auth_logo' => [
         'enabled' => false,
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/onfly.webp',
+            'path' => 'vendor/adminlte/dist/img/cellar-vinhos.webp',
             'alt' => 'Auth Logo',
             'class' => '',
             'width' => 50,
@@ -109,7 +109,7 @@ return [
     'preloader' => [
         'enabled' => true,
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/onfly.webp',
+            'path' => 'vendor/adminlte/dist/img/cellar-vinhos.webp',
             'alt' => 'AdminLTE Preloader Image',
             'effect' => 'animation__shake',
             'width' => 60,
@@ -313,8 +313,15 @@ return [
         //     'can'  => 'manage-blog',
         // ],
         [
-            'text'        => 'Orders',
-            'url'         => 'orders',
+            'text'        => 'Categories',
+            'url'         => 'categories',
+            'icon'        => 'far fa-fw fa-share',
+            // 'label'       => 4,
+            // 'label_color' => 'success',
+        ],
+        [
+            'text'        => 'Tickets',
+            'url'         => 'tickets',
             'icon'        => 'far fa-fw fa-file',
             // 'label'       => 4,
             // 'label_color' => 'success',

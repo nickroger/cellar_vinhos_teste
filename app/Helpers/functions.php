@@ -1,10 +1,10 @@
 <?php
 
-use App\Enums\OrderStatus;
+use App\Enums\TicketStatus;
 
-if (!function_exists('getStatusOrder')) {
-    function getStatusOrder(string $status): string
+if (!function_exists('getStatusTicket')) {
+    function getStatusTicket(string $status): string
     {
-        return OrderStatus::fromValue($status);
+        return TicketStatus::fromValue($status);
     }
 }

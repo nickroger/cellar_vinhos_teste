@@ -1,7 +1,7 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "Onfly - Teste - Documentação API",
+        "title": "Cellar Vinhos - Teste - Documentação API",
         "contact": {
             "name": "Nick Roger",
             "email": "nick@mundoartistico.com.br"
@@ -60,13 +60,13 @@
                 }
             }
         },
-        "/api/orders": {
+        "/api/categories": {
             "get": {
                 "tags": [
-                    "Orders"
+                    "Category"
                 ],
-                "summary": "List all Orders",
-                "operationId": "955bb77a45ae173a485fadb8befed93f",
+                "summary": "List all Category",
+                "operationId": "ac9c4d978ea4e5b72915ca9728e5b8b1",
                 "parameters": [
                     {
                         "name": "page",
@@ -81,87 +81,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "An paged array of orders",
-                        "headers": {
-                            "x-next": {
-                                "description": "A link to the next page of responses",
-                                "schema": {
-                                    "type": "string"
-                                }
-                            }
-                        }
-                    },
-                    "default": {
-                        "description": "unexpected error"
-                    }
-                },
-                "security": [
-                    {
-                        "token": []
-                    }
-                ]
-            },
-            "put": {
-                "tags": [
-                    "Orders"
-                ],
-                "summary": "Update Order",
-                "operationId": "5b2c24c78561a3fa2bb91b629ec61b81",
-                "parameters": [
-                    {
-                        "name": "id",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "number"
-                        }
-                    },
-                    {
-                        "name": "destiny",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "going_date",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "string",
-                            "format": "date"
-                        }
-                    },
-                    {
-                        "name": "back_date",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "string",
-                            "format": "date"
-                        }
-                    },
-                    {
-                        "name": "status",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "id_user",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "number"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "An paged array of orders",
+                        "description": "An paged array of category",
                         "headers": {
                             "x-next": {
                                 "description": "A link to the next page of responses",
@@ -183,57 +103,32 @@
             },
             "post": {
                 "tags": [
-                    "Orders"
+                    "Category"
                 ],
-                "summary": "Create Order",
-                "operationId": "2123ba58dadb22bd6f2c8081af562230",
-                "parameters": [
-                    {
-                        "name": "destiny",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "going_date",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "string",
-                            "format": "date"
-                        }
-                    },
-                    {
-                        "name": "back_date",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "string",
-                            "format": "date"
-                        }
-                    },
-                    {
-                        "name": "status",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "string"
-                        }
-                    },
-                    {
-                        "name": "id_user",
-                        "in": "query",
-                        "required": true,
-                        "schema": {
-                            "type": "number"
+                "summary": "Create a new Category",
+                "operationId": "cca49a87d9b0ebb9a98ad7c154b71737",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Suporte Técnico"
+                                    }
+                                },
+                                "type": "object"
+                            }
                         }
                     }
-                ],
+                },
                 "responses": {
                     "200": {
-                        "description": "An paged array of orders",
+                        "description": "An paged array of category",
                         "headers": {
                             "x-next": {
                                 "description": "A link to the next page of responses",
@@ -254,19 +149,19 @@
                 ]
             }
         },
-        "/api/orders/{id}": {
+        "/api/categories/{id}": {
             "get": {
                 "tags": [
-                    "Orders"
+                    "Category"
                 ],
-                "summary": "List orders based by ID",
-                "description": "Returns a order based on a single ID",
-                "operationId": "88d27387b1e409e075c18609d4a0c300",
+                "summary": "List category based by ID",
+                "description": "Returns a category based on a single ID",
+                "operationId": "09767bb2e47dde77dd1e2591428b0ae1",
                 "parameters": [
                     {
                         "name": "id",
                         "in": "path",
-                        "description": "ID of order",
+                        "description": "ID of category",
                         "required": true,
                         "schema": {
                             "type": "integer",
@@ -276,7 +171,216 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "order response"
+                        "description": "category response"
+                    },
+                    "default": {
+                        "description": "unexpected error"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/tickets": {
+            "get": {
+                "tags": [
+                    "Tickets"
+                ],
+                "summary": "List all Tickets",
+                "operationId": "ddc3a5e66a83482e874c84e71ebc4505",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "show result according to page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "An paged array of tickets",
+                        "headers": {
+                            "x-next": {
+                                "description": "A link to the next page of responses",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "unexpected error"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Tickets"
+                ],
+                "summary": "Update Ticket",
+                "operationId": "220bcb6237373e05276d4fceb77095ef",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "title",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "description",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "category_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "An paged array of tickets",
+                        "headers": {
+                            "x-next": {
+                                "description": "A link to the next page of responses",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "unexpected error"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Tickets"
+                ],
+                "summary": "Create Ticket",
+                "operationId": "2a7d76295d0f9f3e0e63adb2ed4a0596",
+                "parameters": [
+                    {
+                        "name": "title",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "description",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "category_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "An paged array of tickets",
+                        "headers": {
+                            "x-next": {
+                                "description": "A link to the next page of responses",
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "unexpected error"
+                    }
+                },
+                "security": [
+                    {
+                        "token": []
+                    }
+                ]
+            }
+        },
+        "/api/tickets/{id}": {
+            "get": {
+                "tags": [
+                    "Tickets"
+                ],
+                "summary": "List tickets based by ID",
+                "description": "Returns a ticket based on a single ID",
+                "operationId": "da5292e25da44db69ed981a43357753c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID of ticket",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "ticket response"
                     },
                     "default": {
                         "description": "unexpected error"
@@ -290,16 +394,16 @@
             },
             "delete": {
                 "tags": [
-                    "Orders"
+                    "Tickets"
                 ],
-                "summary": "Delete order based by id",
-                "description": "deletes a single order based on the ID",
+                "summary": "Delete ticket based by id",
+                "description": "deletes a single ticket based on the ID",
                 "operationId": "deletePet",
                 "parameters": [
                     {
                         "name": "id",
                         "in": "path",
-                        "description": "ID of order to delete",
+                        "description": "ID of ticket to delete",
                         "required": true,
                         "schema": {
                             "type": "integer",
@@ -309,7 +413,7 @@
                 ],
                 "responses": {
                     "204": {
-                        "description": "order deleted"
+                        "description": "ticket deleted"
                     },
                     "default": {
                         "description": "unexpected error"
@@ -338,8 +442,12 @@
             "description": "Generation Token"
         },
         {
-            "name": "Orders",
-            "description": "Orders"
+            "name": "Category",
+            "description": "Category"
+        },
+        {
+            "name": "Tickets",
+            "description": "Tickets"
         }
     ]
 }
